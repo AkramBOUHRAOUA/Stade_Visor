@@ -1,7 +1,3 @@
-Voici un exemple de fichier `README.md` pour ton projet **StadeVisor**, qui explique ce que fait le projet, comment l’installer et le lancer localement :
-
----
-
 # 🏟️ StadeVisor
 
 **StadeVisor** est une application web permettant de consulter la disponibilité des stades à Marseille et de réserver des créneaux horaires. Le site permet aux utilisateurs de s'inscrire, réserver des terrains, et aux entraîneurs ou administrateurs de gérer les créneaux.

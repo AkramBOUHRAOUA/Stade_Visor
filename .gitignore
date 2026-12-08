@@ -358,3 +358,8 @@ pyrightconfig.json
 *.db-wal
 
 # End of https://www.toptal.com/developers/gitignore/api/database
+node_modules/
+*.db
+__pycache__/
+venv/
+.env
