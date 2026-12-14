@@ -1,86 +1,24 @@
-# 🏟️ StadeVisor
+# Stade Visor
 
-**StadeVisor** est une application web permettant de consulter la disponibilité des stades à Marseille et de réserver des créneaux horaires. Le site permet aux utilisateurs de s'inscrire, réserver des terrains, et aux entraîneurs ou administrateurs de gérer les créneaux.
+A small web app for booking time at stadiums in Marseille. You can see each stadium, check which hours are free on a weekly calendar, and book a slot. It's written in Python with Flask and SQLite, with Jinja templates and Tailwind for the pages.
 
-## 🚀 Fonctionnalités principales
+There are three kinds of accounts:
 
-- ✅ Affichage des détails des stades
-- 🗓️ Calendrier interactif avec créneaux horaires
-- 📆 Réservation de créneaux (limite de 3h/semaine pour les clients)
-- 🔒 Système d’authentification avec gestion des rôles (`client`, `trainer`, `admin`)
-- 🧑 Les utilisateurs peuvent annuler leurs propres réservations
+- **clients** can book up to 3 hours a week and cancel their own bookings
+- **trainers** can book without the weekly limit
+- **admins** add and remove stadiums, see every booking, delete bookings and change people's roles
 
-## 📁 Structure du projet
+Slots run by the hour from 8:00 to 19:00. Passwords are hashed with Werkzeug, and there's a dark mode toggle. The interface is in French.
 
-```
-/stadvisor/
-│
-├── static/                  # Fichiers statiques (CSS, JS, images)
-├── templates/               # Fichiers HTML (Jinja2)
-│   ├── base.html
-│   ├── index.html
-│   ├── admin.html
-│   ├── login.html
-│   ├── register.html
-│   ├── stadium_details.html
-│   └── calendar.html
-│
-├── app.py                   # Application Flask principale
-├── database.db              # Base de données SQLite
-├── schema.sql               # Script SQL pour créer les tables
-├── README.md                # Fichier d’explication du projet
-└── requirements.txt         # Dépendances Python
-```
-
-## 🛠️ Installation
-
-### 1. Cloner le dépôt
+## Running it
 
 ```bash
-git clone https://github.com/ton-utilisateur/stadevisor.git
-cd stadevisor
-```
-
-### 2. Créer un environnement virtuel
-
-```bash
-python -m venv venv
-source venv/bin/activate   # Sur Windows : venv\Scripts\activate
-```
-
-### 3. Installer les dépendances
-
-```bash
+python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
+python init_db.py          # creates stadevisor.db and its tables
+python create_stadiums.py  # adds 3 sample stadiums
+python create_admin.py     # creates an admin account (change the email and password in the script first)
+python app.py              # http://127.0.0.1:5000
 ```
 
-### 4. Créer la base de données
-
-Si ce n’est pas déjà fait, initialise la base de données avec le fichier `schema.sql` :
-
-```bash
-sqlite3 database.db < schema.sql
-```
-
-Tu peux aussi créer un script Python d’initialisation si besoin.
-
-### 5. Lancer le serveur Flask
-
-```bash
-flask run
-```
-
-Par défaut, l’application est accessible sur : [http://127.0.0.1:5000](http://127.0.0.1:5000)
-
-## 🔑 Comptes par défaut (optionnel)
-
-Tu peux insérer des utilisateurs ou stades de test manuellement dans la base avec `sqlite3` ou via un script Python d’initialisation.
-
-## 📌 TODO et améliorations futures
-
-- Ajouter une interface d'administration avancée
-- Envoyer des mails de confirmation pour les réservations
-- Ajouter la possibilité de filtrer les stades par localisation/type
-- Interface mobile (responsive améliorée)
-
----
+Things I'd add next: confirmation emails for bookings, filtering stadiums by area or type, and a better layout on phones.
