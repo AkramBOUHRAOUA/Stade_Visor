@@ -16,7 +16,7 @@
     </form>
 
     <div id="tableau-reservations">
-      {% include 'partials/tableau_reservations.html' %}
+      {% include 'tableau_reservations.html' %}
     </div>
   </div>
 
@@ -55,7 +55,7 @@
       // Fonction pour rafraîchir le tableau
       function refreshTable(stadium_id, date) {
         $.ajax({
-          url: '/stadium/' + stadium_id + '?date=' + date,
+          url: '/calendar/' + stadium_id + '?date=' + date,
           type: 'GET',
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
           success: function(data) {

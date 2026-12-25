@@ -122,7 +122,7 @@ def create_stadium():
         finally:
             conn.close()
 
-    return render_template("admin.html")
+    return redirect(url_for("admin_dashboard"))
 
 @app.route("/admin")
 def admin_dashboard():
@@ -215,10 +215,7 @@ def admin_stadiums():
     if session.get('role') != 'admin':
         flash("Accès réservé à l'administrateur.")
         return redirect(url_for('index'))
-    conn = get_db_connection()
-    stadiums = conn.execute("SELECT * FROM stadiums").fetchall()
-    conn.close()
-    return render_template('admin_stadiums.html', stadiums=stadiums)
+    return redirect(url_for('admin_dashboard'))
 
 # Reservation routes
 @app.route("/stadium_details/<int:stadium_id>", methods=["GET", "POST"])
